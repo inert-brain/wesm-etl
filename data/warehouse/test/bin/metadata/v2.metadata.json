@@ -1,0 +1,81 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "e6a00619-e074-402a-86cc-634609aa7e89",
+  "location" : "/app/data/warehouse/test/bin",
+  "last-sequence-number" : 1,
+  "last-updated-ms" : 1796559305156,
+  "last-column-id" : 2,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "id",
+      "required" : false,
+      "type" : "int"
+    }, {
+      "id" : 2,
+      "name" : "notes",
+      "required" : false,
+      "type" : "string"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ ]
+  } ],
+  "last-partition-id" : 999,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 3355458155877209269,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 3355458155877209269,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 3355458155877209269,
+    "timestamp-ms" : 1796559305156,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796559302529",
+      "added-data-files" : "1",
+      "added-records" : "1",
+      "added-files-size" : "667",
+      "changed-partition-count" : "1",
+      "total-records" : "1",
+      "total-files-size" : "667",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796559302529",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/test/bin/metadata/snap-3355458155877209269-1-e862aebb-666a-4362-8704-19558bc4c322.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796559305156,
+    "snapshot-id" : 3355458155877209269
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796559019799,
+    "metadata-file" : "/app/data/warehouse/test/bin/metadata/v1.metadata.json"
+  } ]
+}
