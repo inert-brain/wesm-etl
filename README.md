@@ -1,4 +1,7 @@
+
+
 # Agent Context: Luzon WESM Price Pipeline & Showcase
+* Datasets exported from the IEMOP's website (https://www.iemop.ph/the-market/market-data/)
 
 ## 1\. Mission & Real Goal (Read First)
 
@@ -29,13 +32,13 @@
 
 ## 3\. Project Overview (In Plain Terms)
 
-A Dockerized ETL pipeline built on **1–2 weeks of real IEMOP WESM data** (\~700k–1.5M rows) that compares individual nodal settlement prices (**`STLP`**) against regional average consumer prices (**`LWAP - Final`**), breaks down what drives electricity costs, and publishes the results \+ engineering proofs to a **static GitHub Pages website** on brianjardiel.com.
+A Dockerized ETL pipeline built on **1 full day of real IEMOP WESM data** (using the same full PySpark \+ Iceberg \+ PostgreSQL \+ Docker stack so the architecture mirrors production and scales without rewriting) that compares individual nodal settlement prices (**`STLP`**) against regional average consumer prices (**`LWAP - Final`**), breaks down what drives electricity costs, and publishes the results \+ engineering proofs to a **static GitHub Pages website** on brianjardiel.com.
 
 ### End-to-End Data Flow
 
 1. **Ingest & Profile (Python \+ Pandas):** Load raw `STLP` and `LWAP` CSVs from a local mounted folder and log raw counts, nulls, and format quirks.  
-2. **Bronze \+ Quarantine (PySpark \+ Iceberg):** Read CSVs with strict `StructType` schemas (`PERMISSIVE` mode \+ `_corrupt_record`). Move bad rows to a `bronze_quarantine` table with the failure reason instead of crashing; save good rows to Iceberg Bronze tables.  
-3. **Silver (PySpark \+ Iceberg):** Fix date quirks (e.g., midnight timestamps missing `12:00:00 AM`), standardize region names (`CLUZ` → `LUZON`, `CVIS` → `VISAYAS`, `CMIN` → `MINDANAO`), label `STLP` resources (`LOAD`, `GENERATOR`, `ZERO`), remove duplicates, and write idempotently using Iceberg `MERGE INTO`.  
+2. **Bronze \+ Quarantine (PySpark \+ Iceberg):** Drop trailing unnamed columns (Unnamed: 9 in STLP, Unnamed: 5 in LWAP) and read CSVs with explicit `StructType` schemas (keeping raw date/time columns as strings, `PERMISSIVE` mode \+ `_corrupt_record`). Route unparseable/broken rows (including the EOF last row with null values) to a `bronze_quarantine` table with the failure reason instead of crashing; save good rows to Iceberg Bronze tables.  
+3. **Silver (PySpark \+ Iceberg):** Fix missing time values in LWAP RUN\_TIME and midnight timestamps missing `12:00:00 AM`, align STLP TIME\_INTERVAL (end of a 5-minute range) with LWAP TIME\_INTERVAL/RUN\_TIME, standardize region names (`CLUZ` → `LUZON`, `CVIS` → `VISAYAS`, `CMIN` → `MINDANAO`), label `STLP` resources (`LOAD`, `GENERATOR`, `ZERO`), route unfixable nulls or failed business rules to silver\_quarantine, remove exact duplicates, join STLP and LWAP on aligned time \+ region, and write idempotently using Iceberg `MERGE INTO`.  
 4. **Gold (Spark SQL \+ Iceberg):**  
    1. Filter `STLP` to load nodes (`SCHED_MW < 0`), compute the load-weighted average price per 5-minute interval and region, and compare it side-by-side against official `LWAP`.  
    2. Break down each interval's price into **base energy (`LMP_SMP`)**, **wire losses (`LMP_LOSS`)**, and **grid congestion (`LMP_CONGESTION`)**.  
@@ -63,9 +66,12 @@ A Dockerized ETL pipeline built on **1–2 weeks of real IEMOP WESM data** (\~70
 
 ### Known Real-World Quirks to Handle
 
-* Midnight timestamps sometimes drop `12:00:00 AM` (appearing as `11/25/2026` instead of `11/25/2026 12:00:00 AM`).  
+* LWAP RUN\_TIME and midnight timestamps sometimes drop `12:00:00 AM` (appearing as `11/25/2026` instead of `11/25/2026 12:00:00 AM`).  
 * Raw files may sort timestamps alphabetically as strings (`1:00 AM`, `1:00 PM`, `1:05 AM`).  
-* `STLP` vs. `LWAP` weighted averages may have small deltas (scheduled MW vs. metered load)—track and explain this gap rather than hiding it.
+* `STLP` vs. `LWAP` weighted averages may have small deltas (scheduled MW vs. metered load)—track and explain this gap rather than hiding it.  
+* Both datasets have an EOF last row whose other columns have null values (route to bronze\_quarantine).  
+* Both datasets have an extra trailing unnamed column (Unnamed: 9 in STLP, Unnamed: 5 in LWAP) that must be dropped.  
+* STLP TIME\_INTERVAL is the end of a 5-minute interval (a range), which is not the same as LWAP RUN\_TIME (a time point) — align both on the same 5-minute window before joining.
 
 \---
 
@@ -84,7 +90,7 @@ A Dockerized ETL pipeline built on **1–2 weeks of real IEMOP WESM data** (\~70
 
 * No Docker Compose, local Apache Airflow, Kafka, NiFi, or full Hadoop/HDFS clusters (keep those conceptual for interview Q\&A).  
 * No live backend API (Express/FastAPI), no cloud-hosted database, no auth, no heavy React/Next.js frontend boilerplate.  
-* No multi-month/multi-year scraping—cap data at **7–14 days** so iteration stays fast.  
+* No multi-day or multi-month scraping—cap data at **1 full day (optional: 2 days)** so iteration stays fast while keeping the full PySpark \+ Iceberg \+ PostgreSQL \+ Docker stack.  
 * No chasing pixel-perfect CSS at the expense of Spark, Iceberg, or verbal interview prep.
 
 \---
@@ -92,8 +98,8 @@ A Dockerized ETL pipeline built on **1–2 weeks of real IEMOP WESM data** (\~70
 ## 6\. Milestone Build Plan
 
 * **M1 — Environment & Data Check:** Set up a Docker network with two simple docker run containers (PySpark \+ Iceberg JAR and PostgreSQL) and run Pandas profiling on raw `STLP` & `LWAP` CSVs.  
-* **M2 — Bronze & Quarantine (DLQ):** Implement explicit `StructType` reads, route bad rows to `bronze_quarantine`, and write valid rows to Iceberg Bronze tables.  
-* **M3 — Silver Cleaning & Idempotency:** Fix timestamps, normalize regions, classify resources, deduplicate, and run Iceberg `MERGE INTO` twice to prove 0 duplicates.  
+* **M2 — Bronze & Quarantine (DLQ):** Drop unnamed trailing columns, implement explicit `StructType` reads, route unparseable/EOF rows to `bronze_quarantine`, and write valid rows to Iceberg Bronze tables.  
+* **M3 — Silver Cleaning & Idempotency:** Fix missing timestamps, align TIME\_INTERVAL vs. RUN\_TIME, normalize regions, classify resources, route unfixable rows to silver\_quarantine, deduplicate, join STLP \+ LWAP, and run Iceberg `MERGE INTO` twice to prove 0 duplicates.  
 * **M4 — Gold Spark SQL & PostgreSQL Serving:** Compute load-weighted `STLP` vs. official `LWAP`, break down `SMP`/`LOSS`/`CONGESTION`, flag spikes & `SEC` caps, run a quick Iceberg schema-evolution and rollback test, and upsert into PostgreSQL.  
 * **M5 — Static JSON Export & GitHub Pages Showcase:** Export Gold JSONs \+ Build Log JSON, wire up the static dashboard (charts \+ pipeline stats \+ build log), and deploy to GitHub Pages.
 
@@ -126,4 +132,3 @@ Include a dedicated **"How I Built This (Steps, Bugs & AI Usage)"** section on t
   * Pipeline Health & Proof cards: Quarantine counts, Iceberg rollback/schema-evolution log.  
   * Build Log & AI Transparency timeline.  
 * I can deliver a crisp **3-minute walkthrough** of the architecture, real bugs hit, and trade-offs without reading notes.
-
