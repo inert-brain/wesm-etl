@@ -40,3 +40,20 @@ def split_bronze_quarantine(raw_df: DataFrame, dataset_name: str):
     )
 
     return valid_df, quarantine_df
+
+
+def write_bronze_tables(
+    spark: SparkSession,
+    bronze_lwap_df: DataFrame,
+    bronze_stlp_df: DataFrame,
+    lwap_quarantine_df: DataFrame,
+    stlp_quarantine_df: DataFrame):
+    spark.sql("CREATE NAMESPACE IF NOT EXISTS local.bronze")
+
+    bronze_lwap_df.writeTo("local.bronze.lwap").using("iceberg").createOrReplace()
+    print("Successfully saved bronze.lwap")
+    bronze_stlp_df.writeTo("local.bronze.stlp").using("iceberg").createOrReplace()
+    print("Successfully saved bronze.stlp")
+
+    bronze_quarantine_df = lwap_quarantine_df.unionByName(stlp_quarantine_df)
+    bronze_quarantine_df.writeTo("local.bronze.quarantine").using("iceberg").createOrReplace()

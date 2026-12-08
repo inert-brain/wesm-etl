@@ -1,0 +1,123 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "ad585fba-b50f-41c7-a2d0-6f87437a4cce",
+  "location" : "/app/data/warehouse/bronze/stlp",
+  "last-sequence-number" : 1,
+  "last-updated-ms" : 1796723125125,
+  "last-column-id" : 11,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "TIME_INTERVAL",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 2,
+      "name" : "REGION_NAME",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "RESOURCE_NAME",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "PRICING_FLAG",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "LMP",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 6,
+      "name" : "SCHED_MW",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 7,
+      "name" : "LMP_SMP",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 8,
+      "name" : "LMP_LOSS",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 9,
+      "name" : "LMP_CONGESTION",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 10,
+      "name" : "_source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 11,
+      "name" : "ingested_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ ]
+  } ],
+  "last-partition-id" : 999,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 8652867427733156961,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 8652867427733156961,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 8652867427733156961,
+    "timestamp-ms" : 1796723125125,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796723119736",
+      "added-data-files" : "1",
+      "added-records" : "14856",
+      "added-files-size" : "156557",
+      "changed-partition-count" : "1",
+      "total-records" : "14856",
+      "total-files-size" : "156557",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796723119736",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/stlp/metadata/snap-8652867427733156961-1-4e443c55-879f-4ece-a25a-a9a993af4615.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796723125125,
+    "snapshot-id" : 8652867427733156961
+  } ],
+  "metadata-log" : [ ]
+}
