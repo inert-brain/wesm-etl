@@ -1,0 +1,96 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "87641064-ca49-44d1-bf4a-b52f819650ea",
+  "location" : "/app/data/warehouse/gold/regional_prices",
+  "last-sequence-number" : 0,
+  "last-updated-ms" : 1796919799626,
+  "last-column-id" : 11,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "time_interval",
+      "required" : false,
+      "type" : "timestamptz"
+    }, {
+      "id" : 2,
+      "name" : "region_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "official_lwap",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 4,
+      "name" : "calc_lwap",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 5,
+      "name" : "price_delta",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 6,
+      "name" : "weighted_smp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 7,
+      "name" : "weighted_loss",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 8,
+      "name" : "weighted_congestion",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 9,
+      "name" : "total_load_mw",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 10,
+      "name" : "load_node_count",
+      "required" : false,
+      "type" : "long"
+    }, {
+      "id" : 11,
+      "name" : "sec_cap_nodes",
+      "required" : false,
+      "type" : "long"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ {
+      "name" : "time_interval_day",
+      "transform" : "day",
+      "source-id" : 1,
+      "field-id" : 1000
+    } ]
+  } ],
+  "last-partition-id" : 1000,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : -1,
+  "refs" : { },
+  "snapshots" : [ ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ ],
+  "metadata-log" : [ ]
+}

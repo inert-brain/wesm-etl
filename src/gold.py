@@ -9,18 +9,17 @@ def create_gold_table(spark: SparkSession):
     spark.sql("CREATE NAMESPACE IF NOT EXISTS local.gold")
     spark.sql("""
         CREATE TABLE IF NOT EXISTS local.gold.regional_prices(
-                timestamp TIMESTAMP,
+                time_interval TIMESTAMP,
                 region_name STRING,
                 official_lwap DOUBLE,
                 calc_lwap DOUBLE,
                 price_delta DOUBLE,
-                calc_lwap DOUBLE,
                 weighted_smp DOUBLE,
                 weighted_loss DOUBLE,
                 weighted_congestion DOUBLE,
                 total_load_mw DOUBLE,
-                load_node_count BIGINT
-                sec_cap_nodes BIGINT,
+                load_node_count BIGINT,
+                sec_cap_nodes BIGINT
         ) USING iceberg
         PARTITIONED BY (days(time_interval))
         """)
@@ -58,12 +57,13 @@ def build_regional_prices(spark: SparkSession) -> DataFrame:
         SELECT
             s.time_interval,
             s.region_name,
+            l.lwap AS official_lwap,
             ROUND(s.calc_lwap, 4) AS calc_lwap,
             ROUND(s.calc_lwap - l.lwap, 4) AS price_delta,
             ROUND(s.weighted_smp, 4) AS weighted_smp,
             ROUND(s.weighted_loss, 4) AS weighted_loss,
             ROUND(s.weighted_congestion, 4) AS weighted_congestion,
-            s.total_load,
+            ROUND(s.total_load_mw, 4) AS total_load_mw,
             s.load_node_count,
             s.sec_cap_nodes
         FROM stlp_load_agg s
@@ -72,3 +72,17 @@ def build_regional_prices(spark: SparkSession) -> DataFrame:
             AND s.region_name = l.region_name
         ORDER BY s.region_name, s.time_interval
         """)
+
+
+def check_pipeline_health(spark: SparkSession) -> dict:
+    return {
+        "bronze_lwap_rows": spark.table("local.bronze.lwap").count(),
+        "bronze_stlp_rows": spark.table("local.bronze.stlp").count(),
+        "bronze_quarantine_rows": spark.table("local.bronze.quarantine").count(),
+        "silver_lwap_rows": spark.table("local.silver.lwap").count(),
+        "silver_stlp_rows": spark.table("local.silver.stlp").count(),
+        "silver_quarantine_rows": spark.table("local.silver.quarantine").count(),
+        "gold_regional_prices_rows": spark.table("local.gold.regional_prices").count(),
+        "silver_lwap_snapshots": spark.sql("SELECT * FROM local.silver.lwap.snapshots").count(),
+        "gold_snapshots": spark.sql("SELECT * FROM local.gold.regional_prices.snapshots").count(),
+    }

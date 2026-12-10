@@ -1,0 +1,153 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "42a9b26a-8a68-4431-82bd-8d3812016915",
+  "location" : "/app/data/warehouse/bronze/quarantine",
+  "last-sequence-number" : 3,
+  "last-updated-ms" : 1796919794911,
+  "last-column-id" : 5,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "dataset_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 2,
+      "name" : "source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "raw_record",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "quarantine_reason",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "ingested_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ ]
+  } ],
+  "last-partition-id" : 999,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 4276091381327610434,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 4276091381327610434,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 8253730121967546838,
+    "timestamp-ms" : 1796723125324,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796723119736",
+      "added-data-files" : "2",
+      "added-records" : "2",
+      "added-files-size" : "4086",
+      "changed-partition-count" : "1",
+      "total-records" : "2",
+      "total-files-size" : "4086",
+      "total-data-files" : "2",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796723119736",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/quarantine/metadata/snap-8253730121967546838-1-69a21ca6-f09c-48ba-8651-f08f893d9780.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 2,
+    "snapshot-id" : 9114313612101968545,
+    "timestamp-ms" : 1796748212314,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796748206123",
+      "added-data-files" : "2",
+      "added-records" : "2",
+      "added-files-size" : "4086",
+      "changed-partition-count" : "1",
+      "total-records" : "2",
+      "total-files-size" : "4086",
+      "total-data-files" : "2",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796748206123",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/quarantine/metadata/snap-9114313612101968545-1-b4e2b0ac-2422-4813-b59d-d66a81da5c18.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 3,
+    "snapshot-id" : 4276091381327610434,
+    "timestamp-ms" : 1796919794911,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796919788595",
+      "added-data-files" : "2",
+      "added-records" : "2",
+      "added-files-size" : "4086",
+      "changed-partition-count" : "1",
+      "total-records" : "2",
+      "total-files-size" : "4086",
+      "total-data-files" : "2",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796919788595",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/quarantine/metadata/snap-4276091381327610434-1-950fac70-c6c4-412b-8e26-7e01fb773511.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796723125324,
+    "snapshot-id" : 8253730121967546838
+  }, {
+    "timestamp-ms" : 1796748212314,
+    "snapshot-id" : 9114313612101968545
+  }, {
+    "timestamp-ms" : 1796919794911,
+    "snapshot-id" : 4276091381327610434
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796723125324,
+    "metadata-file" : "/app/data/warehouse/bronze/quarantine/metadata/v1.metadata.json"
+  }, {
+    "timestamp-ms" : 1796748212314,
+    "metadata-file" : "/app/data/warehouse/bronze/quarantine/metadata/v2.metadata.json"
+  } ]
+}
