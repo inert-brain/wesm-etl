@@ -1,0 +1,133 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "17e78140-68e8-4342-87fa-622070441ac3",
+  "location" : "/app/data/warehouse/bronze/lwap",
+  "last-sequence-number" : 2,
+  "last-updated-ms" : 1796748211860,
+  "last-column-id" : 7,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "RUN_TIME",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 2,
+      "name" : "MKT_TYPE",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "TIME_INTERVAL",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "REGION_NAME",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "LWAP",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 6,
+      "name" : "_source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 7,
+      "name" : "ingested_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ ]
+  } ],
+  "last-partition-id" : 999,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 4403757179008249957,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 4403757179008249957,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 1040709366759859759,
+    "timestamp-ms" : 1796723124850,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796723119736",
+      "added-data-files" : "1",
+      "added-records" : "1152",
+      "added-files-size" : "13444",
+      "changed-partition-count" : "1",
+      "total-records" : "1152",
+      "total-files-size" : "13444",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796723119736",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/lwap/metadata/snap-1040709366759859759-1-89670fcf-93f4-4217-bc95-93570e33b73f.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 2,
+    "snapshot-id" : 4403757179008249957,
+    "timestamp-ms" : 1796748211860,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796748206123",
+      "added-data-files" : "1",
+      "added-records" : "1152",
+      "added-files-size" : "13445",
+      "changed-partition-count" : "1",
+      "total-records" : "1152",
+      "total-files-size" : "13445",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796748206123",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/bronze/lwap/metadata/snap-4403757179008249957-1-b57c9eda-2268-4d04-b832-e9cb4cb7da8b.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796723124850,
+    "snapshot-id" : 1040709366759859759
+  }, {
+    "timestamp-ms" : 1796748211860,
+    "snapshot-id" : 4403757179008249957
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796723124850,
+    "metadata-file" : "/app/data/warehouse/bronze/lwap/metadata/v1.metadata.json"
+  } ]
+}

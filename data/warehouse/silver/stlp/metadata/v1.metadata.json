@@ -1,0 +1,101 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "c7b5ae99-f870-417e-b2e6-b5745a98c1aa",
+  "location" : "/app/data/warehouse/silver/stlp",
+  "last-sequence-number" : 0,
+  "last-updated-ms" : 1796748214351,
+  "last-column-id" : 12,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "time_interval",
+      "required" : false,
+      "type" : "timestamptz"
+    }, {
+      "id" : 2,
+      "name" : "region_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "resource_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "pricing_flag",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "resource_type",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 6,
+      "name" : "lmp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 7,
+      "name" : "sched_mw",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 8,
+      "name" : "lmp_smp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 9,
+      "name" : "lmp_loss",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 10,
+      "name" : "lmp_congestion",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 11,
+      "name" : "source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 12,
+      "name" : "ingested_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ {
+      "name" : "time_interval_day",
+      "transform" : "day",
+      "source-id" : 1,
+      "field-id" : 1000
+    } ]
+  } ],
+  "last-partition-id" : 1000,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : -1,
+  "refs" : { },
+  "snapshots" : [ ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ ],
+  "metadata-log" : [ ]
+}

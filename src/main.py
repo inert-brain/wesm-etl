@@ -3,15 +3,17 @@ import numpy as np
 from pyspark.sql import DataFrame, SparkSession, functions as F
 from pyspark.sql.types import StructType
 
-from bronze import ingest_csv, split_bronze_quarantine, write_bronze_tables
 from schemas import *
+from bronze import ingest_csv, split_bronze_quarantine, write_bronze_tables
+from silver import clean_lwap, clean_stlp, write_silver_quarantine, write_silver_tables
+from gold import build_regional_prices, put_to_gold
 
 
 RAW_LWAP_PATH = "/app/data/raw/final_lwap_20261125.csv"
 RAW_STLP_PATH = "/app/data/raw/STLPRICE_202611252200.csv"
 
 def describe_df(df: DataFrame, name: str):
-    print(name, " shape", (df.count(), len(df.columns)), "\n")
+    print("\n", name, " shape", (df.count(), len(df.columns)), "\n")
     df.show(5, truncate=False)
 
 
@@ -50,6 +52,31 @@ describe_df(bronze_stlp_df, "bronze STLP")
 describe_df(stlp_quarantine_df, "bronze STLP quarantine")
 
 write_bronze_tables(spark, bronze_lwap_df, bronze_stlp_df, lwap_quarantine_df, stlp_quarantine_df)
+
+bronze_lwap_df = spark.table("local.bronze.lwap")
+bronze_stlp_df = spark.table("local.bronze.stlp")
+
+
+silver_lwap_df, silver_lwap_quarantine_df = clean_lwap(bronze_lwap_df)
+silver_stlp_df, silver_stlp_quarantine_df = clean_stlp(bronze_stlp_df)
+
+describe_df(silver_lwap_df, "silver_lwap_df")
+describe_df(silver_lwap_quarantine_df, "silver_lwap_quarantine_df")
+describe_df(silver_stlp_df, "silver_stlp_df")
+describe_df(silver_stlp_quarantine_df, "silver_stlp_quarantine_df")
+
+write_silver_tables(spark, silver_lwap_df, silver_stlp_df)
+write_silver_quarantine(spark, silver_lwap_quarantine_df, silver_stlp_quarantine_df)
+
+print("Iceberg silver.lwap count:", spark.table("local.silver.lwap").count())
+print("Iceberg silver.stlp count:", spark.table("local.silver.stlp").count())
+spark.sql("SELECT snapshot_id, operation FROM local.silver.lwap.snapshots").show(truncate=False)
+
+regional_prices = build_regional_prices(spark)
+describe_df(regional_prices, "regional_prices")
+
+put_to_gold(spark, regional_prices)
+
 
 print("Stopping Spark")
 spark.stop()
