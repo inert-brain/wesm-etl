@@ -7,6 +7,7 @@ from schemas import *
 from bronze import ingest_csv, split_bronze_quarantine, write_bronze_tables
 from silver import clean_lwap, clean_stlp, write_silver_quarantine, write_silver_tables
 from gold import build_regional_prices, put_to_gold, check_pipeline_health
+from network import export_dashboard_json
 
 
 RAW_LWAP_PATH = "/app/data/raw/final_lwap_20261125.csv"
@@ -77,7 +78,10 @@ describe_df(regional_prices, "regional_prices")
 
 put_to_gold(spark, regional_prices)
 
-check_pipeline_health(spark)
+pipeline_health = check_pipeline_health(spark)
+regional_prices = spark.table("local.gold.regional_prices")
+
+export_dashboard_json(regional_prices, pipeline_health)
 
 print("Stopping Spark")
 spark.stop()
