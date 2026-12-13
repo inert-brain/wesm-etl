@@ -1,0 +1,11 @@
+{
+  "bronze_lwap_rows": 1152,
+  "bronze_stlp_rows": 14856,
+  "bronze_quarantine_rows": 2,
+  "silver_lwap_rows": 1152,
+  "silver_stlp_rows": 14856,
+  "silver_quarantine_rows": 0,
+  "gold_regional_prices_rows": 36,
+  "silver_lwap_snapshots": 3,
+  "gold_snapshots": 2
+}

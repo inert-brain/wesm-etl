@@ -1,0 +1,165 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "87641064-ca49-44d1-bf4a-b52f819650ea",
+  "location" : "/app/data/warehouse/gold/regional_prices",
+  "last-sequence-number" : 2,
+  "last-updated-ms" : 1797047594822,
+  "last-column-id" : 11,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "time_interval",
+      "required" : false,
+      "type" : "timestamptz"
+    }, {
+      "id" : 2,
+      "name" : "region_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "official_lwap",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 4,
+      "name" : "calc_lwap",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 5,
+      "name" : "price_delta",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 6,
+      "name" : "weighted_smp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 7,
+      "name" : "weighted_loss",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 8,
+      "name" : "weighted_congestion",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 9,
+      "name" : "total_load_mw",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 10,
+      "name" : "load_node_count",
+      "required" : false,
+      "type" : "long"
+    }, {
+      "id" : 11,
+      "name" : "sec_cap_nodes",
+      "required" : false,
+      "type" : "long"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ {
+      "name" : "time_interval_day",
+      "transform" : "day",
+      "source-id" : 1,
+      "field-id" : 1000
+    } ]
+  } ],
+  "last-partition-id" : 1000,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 7010227777627787948,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 7010227777627787948,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 8307127658474196288,
+    "timestamp-ms" : 1796919800210,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796919788595",
+      "added-data-files" : "1",
+      "added-records" : "36",
+      "added-files-size" : "5358",
+      "changed-partition-count" : "1",
+      "total-records" : "36",
+      "total-files-size" : "5358",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796919788595",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/gold/regional_prices/metadata/snap-8307127658474196288-1-8d57ac9d-e287-4b1c-ba66-dc9d6528ec89.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 2,
+    "snapshot-id" : 7010227777627787948,
+    "parent-snapshot-id" : 8307127658474196288,
+    "timestamp-ms" : 1797047594822,
+    "summary" : {
+      "operation" : "overwrite",
+      "spark.app.id" : "local-1797047582473",
+      "added-data-files" : "1",
+      "deleted-data-files" : "1",
+      "added-records" : "36",
+      "deleted-records" : "36",
+      "added-files-size" : "5356",
+      "removed-files-size" : "5358",
+      "changed-partition-count" : "1",
+      "total-records" : "36",
+      "total-files-size" : "5356",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1797047582473",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/gold/regional_prices/metadata/snap-7010227777627787948-1-204f39ff-e484-4d2a-a3df-31647c1394fe.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796919800210,
+    "snapshot-id" : 8307127658474196288
+  }, {
+    "timestamp-ms" : 1797047594822,
+    "snapshot-id" : 7010227777627787948
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796919799626,
+    "metadata-file" : "/app/data/warehouse/gold/regional_prices/metadata/v1.metadata.json"
+  }, {
+    "timestamp-ms" : 1796919800210,
+    "metadata-file" : "/app/data/warehouse/gold/regional_prices/metadata/v2.metadata.json"
+  } ]
+}

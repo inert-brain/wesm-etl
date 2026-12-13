@@ -1,0 +1,144 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "c44c05d6-cbd2-453b-9022-ef5cbd579ebf",
+  "location" : "/app/data/warehouse/silver/quarantine",
+  "last-sequence-number" : 3,
+  "last-updated-ms" : 1797047593152,
+  "last-column-id" : 5,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "dataset_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 2,
+      "name" : "source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "raw_record",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "quarantine_reason",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "quarantined_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ ]
+  } ],
+  "last-partition-id" : 999,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 5854766350308816057,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 5854766350308816057,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 3976103645299832372,
+    "timestamp-ms" : 1796748215890,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796748206123",
+      "changed-partition-count" : "0",
+      "total-records" : "0",
+      "total-files-size" : "0",
+      "total-data-files" : "0",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796748206123",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/quarantine/metadata/snap-3976103645299832372-1-90283807-b9ed-4062-b5e3-b7dd2924f7da.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 2,
+    "snapshot-id" : 7117237825351576252,
+    "timestamp-ms" : 1796919798856,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796919788595",
+      "changed-partition-count" : "0",
+      "total-records" : "0",
+      "total-files-size" : "0",
+      "total-data-files" : "0",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796919788595",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/quarantine/metadata/snap-7117237825351576252-1-dec2cfd1-d7d2-45ed-9342-77c612e3c14f.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 3,
+    "snapshot-id" : 5854766350308816057,
+    "timestamp-ms" : 1797047593152,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1797047582473",
+      "changed-partition-count" : "0",
+      "total-records" : "0",
+      "total-files-size" : "0",
+      "total-data-files" : "0",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1797047582473",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/quarantine/metadata/snap-5854766350308816057-1-25af3239-8e41-4954-8804-0560666dcaee.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796748215890,
+    "snapshot-id" : 3976103645299832372
+  }, {
+    "timestamp-ms" : 1796919798856,
+    "snapshot-id" : 7117237825351576252
+  }, {
+    "timestamp-ms" : 1797047593152,
+    "snapshot-id" : 5854766350308816057
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796748215890,
+    "metadata-file" : "/app/data/warehouse/silver/quarantine/metadata/v1.metadata.json"
+  }, {
+    "timestamp-ms" : 1796919798856,
+    "metadata-file" : "/app/data/warehouse/silver/quarantine/metadata/v2.metadata.json"
+  } ]
+}

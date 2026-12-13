@@ -1,0 +1,46 @@
+[
+  {
+    "id": "M1",
+    "title": "Environment, Docker Networking & Iceberg Setup",
+    "step": "Set up Apache Spark 3.5.3 + Iceberg 1.8.1 runtime JAR in Docker (plus a separate PostgreSQL container on wesm-net to verify networking), mounted ./data outside src/, and passed an Iceberg smoke test.",
+    "problem": "Host pip freeze (Python 3.13+) wrote numpy==2.5.5, breaking Docker's Python 3.8 image. Running python3 main.py missed /opt/spark/python on PYTHONPATH. Bind-mount syntax hit SELinux permissions on Fedora.",
+    "fix": "Trimmed requirements.txt to top-level packages, switched CMD to /opt/spark/bin/spark-submit main.py, and mounted ./data with -v \"$(pwd)/data:/app/data:Z\".",
+    "tradeoff": "Used Iceberg's local Hadoop catalog (metadata files on disk) instead of a Hive Metastore or REST catalog server so the stack runs lightweight while staying a 3-line config change away from AWS Glue.",
+    "ai": "AI suggested the matching Spark/Scala Iceberg JAR (3.5_2.12:1.8.1) and explained spark-submit + Python version mismatch. I configured Docker, folders, CSV inspection in Jupyter, and ran all tests."
+  },
+  {
+    "id": "M2",
+    "title": "Bronze Ingestion & Quarantine (DLQ)",
+    "step": "Built src/schemas.py with explicit StructType schemas and src/bronze.py using PERMISSIVE mode + _corrupt_record to route malformed rows into local.bronze.quarantine and valid rows to local.bronze.lwap (1,152) and local.bronze.stlp (14,856).",
+    "problem": "IEMOP CSVs end every row with a trailing comma (creating an unnamed blank column) and end each file with a literal EOF footer row. Initial STLP schema also typed MW/LMP components as strings.",
+    "fix": "Added a _trailing placeholder field (dropped after filtering), routed EOF rows to local.bronze.quarantine (2 rows), and enforced DoubleType on numeric columns.",
+    "tradeoff": "Kept RUN_TIME and TIME_INTERVAL as StringType in Bronze because IEMOP drops 12:00:00 AM on midnight rows—preserving raw strings prevents silent nulling before Silver parses both formats.",
+    "ai": "AI explained PERMISSIVE + .cache() and suggested the _trailing slot and unified 5-column quarantine schema. I found the CSV quirks, wrote schemas.py and bronze.py, and checked outputs."
+  },
+  {
+    "id": "M3",
+    "title": "Silver Cleaning, Quarantine & Idempotent MERGE INTO",
+    "step": "Built src/silver.py to parse mixed WESM timestamps, map region codes (CLUZ/CVIS/CMIN -> LUZON/VISAYAS/MINDANAO), classify STLP resources (LOAD/GENERATOR/ZERO), validate LMP = SMP + LOSS + CONGESTION (<= 0.01), deduplicate keys, and MERGE INTO daily-partitioned Iceberg tables.",
+    "problem": "Mixed F.when string results with boolean operators (| and ~), used Python + instead of F.concat for column strings, omitted pricing_flag before MERGE INTO, and called spark.read(...) instead of spark.table(...).",
+    "fix": "Chained .when().when().otherwise(None) into a single rejection_reason column, switched to F.concat, aligned all DDL/SELECT columns, and verified 3 Silver LWAP snapshots still hold exactly 1,152 rows (0 duplicates).",
+    "tradeoff": "Kept silver.lwap and silver.stlp separate instead of joining in Silver because of grain mismatch (~1,238 node rows vs. 4 region rows per 5-minute interval). Exact equi-join in Gold avoids fan-out and range-join bugs.",
+    "ai": "AI caught the PySpark expression and column bugs before execution and introduced hidden partitioning (days(time_interval)). I designed the per-column rejection-reason pattern and wrote/tested silver.py."
+  },
+  {
+    "id": "M4",
+    "title": "Gold Spark SQL, Reconciliation & Pipeline Health",
+    "step": "Built src/gold.py using a Spark SQL CTE to filter STLP to LOAD nodes (SCHED_MW < 0), compute load-weighted calc_lwap and SMP/LOSS/CONGESTION shares, count SEC price-cap nodes, MERGE INTO local.gold.regional_prices (36 rows, 2 snapshots), and log counts via check_pipeline_health.",
+    "problem": "Initial draft filtered resource_name == 'GENERATOR', called .join() on GroupedData, missed USING iceberg, had column typos, and used INSERT INTO (which breaks idempotency).",
+    "fix": "Aggregated LOAD nodes first in a CTE, aligned all 11 columns with BIGINT counts, switched to Iceberg MERGE INTO, and reconciled calc_lwap against official LWAP within 0.0001 PHP/MWh (0.0 exact in Luzon).",
+    "tradeoff": "Intentionally dropped PostgreSQL and Docker Compose from the final runtime after verifying M1 networking—shipping one clean PySpark + Iceberg container I can explain line-by-line beats carrying boilerplate I don't fully own.",
+    "ai": "AI helped debug the SQL/DDL issues and explained why mixing generator (+) and load (-) MW breaks the weighted average denominator. I wrote gold.py, verified snapshots, and made the scope cut."
+  },
+  {
+    "id": "M5",
+    "title": "Static JSON Export & GitHub Pages Showcase",
+    "step": "Exported Gold Iceberg data and pipeline health metrics to static JSON files (dashboard/data/) and built a zero-framework Chart.js showcase page (dashboard/index.html) ready for GitHub Pages.",
+    "problem": "os.makedirs(out_dir) lacked exist_ok=True (would fail on re-runs), and Docker's root user wrote dashboard/data/ files owned by root.",
+    "fix": "Added exist_ok=True in src/network.py and placed build_log.json beside index.html. Used static HTML/JS + Chart.js instead of React or a live API for instant load times and zero backend failure points.",
+    "ai": "AI drafted the Chart.js dashboard HTML/CSS and formatted build_log.json from docs/build_log.md. I built, debugged, and verified the entire PySpark + Iceberg ETL pipeline generating the data."
+  }
+]

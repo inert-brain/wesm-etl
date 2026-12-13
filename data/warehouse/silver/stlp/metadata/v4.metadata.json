@@ -1,0 +1,204 @@
+{
+  "format-version" : 2,
+  "table-uuid" : "c7b5ae99-f870-417e-b2e6-b5745a98c1aa",
+  "location" : "/app/data/warehouse/silver/stlp",
+  "last-sequence-number" : 3,
+  "last-updated-ms" : 1797047593000,
+  "last-column-id" : 12,
+  "current-schema-id" : 0,
+  "schemas" : [ {
+    "type" : "struct",
+    "schema-id" : 0,
+    "fields" : [ {
+      "id" : 1,
+      "name" : "time_interval",
+      "required" : false,
+      "type" : "timestamptz"
+    }, {
+      "id" : 2,
+      "name" : "region_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 3,
+      "name" : "resource_name",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 4,
+      "name" : "pricing_flag",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 5,
+      "name" : "resource_type",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 6,
+      "name" : "lmp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 7,
+      "name" : "sched_mw",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 8,
+      "name" : "lmp_smp",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 9,
+      "name" : "lmp_loss",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 10,
+      "name" : "lmp_congestion",
+      "required" : false,
+      "type" : "double"
+    }, {
+      "id" : 11,
+      "name" : "source_file",
+      "required" : false,
+      "type" : "string"
+    }, {
+      "id" : 12,
+      "name" : "ingested_at",
+      "required" : false,
+      "type" : "timestamptz"
+    } ]
+  } ],
+  "default-spec-id" : 0,
+  "partition-specs" : [ {
+    "spec-id" : 0,
+    "fields" : [ {
+      "name" : "time_interval_day",
+      "transform" : "day",
+      "source-id" : 1,
+      "field-id" : 1000
+    } ]
+  } ],
+  "last-partition-id" : 1000,
+  "default-sort-order-id" : 0,
+  "sort-orders" : [ {
+    "order-id" : 0,
+    "fields" : [ ]
+  } ],
+  "properties" : {
+    "owner" : "root",
+    "write.parquet.compression-codec" : "zstd"
+  },
+  "current-snapshot-id" : 7974993448989393401,
+  "refs" : {
+    "main" : {
+      "snapshot-id" : 7974993448989393401,
+      "type" : "branch"
+    }
+  },
+  "snapshots" : [ {
+    "sequence-number" : 1,
+    "snapshot-id" : 6210172925745795445,
+    "timestamp-ms" : 1796748215774,
+    "summary" : {
+      "operation" : "append",
+      "spark.app.id" : "local-1796748206123",
+      "added-data-files" : "1",
+      "added-records" : "14856",
+      "added-files-size" : "157576",
+      "changed-partition-count" : "1",
+      "total-records" : "14856",
+      "total-files-size" : "157576",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796748206123",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/stlp/metadata/snap-6210172925745795445-1-d99ca78f-fc03-4c96-9729-e6ea87d4f078.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 2,
+    "snapshot-id" : 5582273542390303494,
+    "parent-snapshot-id" : 6210172925745795445,
+    "timestamp-ms" : 1796919798748,
+    "summary" : {
+      "operation" : "overwrite",
+      "spark.app.id" : "local-1796919788595",
+      "added-data-files" : "1",
+      "deleted-data-files" : "1",
+      "added-records" : "14856",
+      "deleted-records" : "14856",
+      "added-files-size" : "157576",
+      "removed-files-size" : "157576",
+      "changed-partition-count" : "1",
+      "total-records" : "14856",
+      "total-files-size" : "157576",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1796919788595",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/stlp/metadata/snap-5582273542390303494-1-0191d43b-99d5-4920-8d8e-ad9e65c92e05.avro",
+    "schema-id" : 0
+  }, {
+    "sequence-number" : 3,
+    "snapshot-id" : 7974993448989393401,
+    "parent-snapshot-id" : 5582273542390303494,
+    "timestamp-ms" : 1797047593000,
+    "summary" : {
+      "operation" : "overwrite",
+      "spark.app.id" : "local-1797047582473",
+      "added-data-files" : "1",
+      "deleted-data-files" : "1",
+      "added-records" : "14856",
+      "deleted-records" : "14856",
+      "added-files-size" : "157576",
+      "removed-files-size" : "157576",
+      "changed-partition-count" : "1",
+      "total-records" : "14856",
+      "total-files-size" : "157576",
+      "total-data-files" : "1",
+      "total-delete-files" : "0",
+      "total-position-deletes" : "0",
+      "total-equality-deletes" : "0",
+      "engine-version" : "3.5.3",
+      "app-id" : "local-1797047582473",
+      "engine-name" : "spark",
+      "iceberg-version" : "Apache Iceberg 1.8.1 (commit 9ce0fcf0af7becf25ad9fc996c3bad2afdcfd33d)"
+    },
+    "manifest-list" : "/app/data/warehouse/silver/stlp/metadata/snap-7974993448989393401-1-71b7ec45-6b9b-4fa4-837f-727805d5fefa.avro",
+    "schema-id" : 0
+  } ],
+  "statistics" : [ ],
+  "partition-statistics" : [ ],
+  "snapshot-log" : [ {
+    "timestamp-ms" : 1796748215774,
+    "snapshot-id" : 6210172925745795445
+  }, {
+    "timestamp-ms" : 1796919798748,
+    "snapshot-id" : 5582273542390303494
+  }, {
+    "timestamp-ms" : 1797047593000,
+    "snapshot-id" : 7974993448989393401
+  } ],
+  "metadata-log" : [ {
+    "timestamp-ms" : 1796748214351,
+    "metadata-file" : "/app/data/warehouse/silver/stlp/metadata/v1.metadata.json"
+  }, {
+    "timestamp-ms" : 1796748215774,
+    "metadata-file" : "/app/data/warehouse/silver/stlp/metadata/v2.metadata.json"
+  }, {
+    "timestamp-ms" : 1796919798748,
+    "metadata-file" : "/app/data/warehouse/silver/stlp/metadata/v3.metadata.json"
+  } ]
+}

@@ -8,18 +8,18 @@ def export_dashboard_json(
     health: dict,
     out_dir: str = "/app/dashboard/data"
 ):
-    os.makedirs(out_dir)
+    os.makedirs(out_dir, exist_ok=True)
 
     records = []
-    for row in regional_prices_df.orderBy("region_name", "time_interval").collect()
+    for row in regional_prices_df.orderBy("region_name", "time_interval").collect():
         item = row.asDict()
         item["time_interval"] = row.time_interval.isoformat()
         records.append(item)
 
     with open(os.path.join(out_dir, "regional_prices.json"), "w") as f:
-        json.dump(records, f, indent = 2)
+        json.dump(records, f, indent=2)
 
     with open(os.path.join(out_dir, "pipeline_health.json"), "w") as f:
-        json.dump(health, f, indent = 2)
+        json.dump(health, f, indent=2)
 
     print(f"Exported {len(records)} rows and pipeline_health.json to {out_dir}")
