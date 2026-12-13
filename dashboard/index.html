@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WESM Settlement Statement — Luzon Price Pipeline</title>
+  <title>BrianJardiel.com — WESM Settlement Statement</title>
+  <link rel="icon" type="image/x-icon" href="./assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,10 +21,10 @@
       --ink: #222222;
       --muted: #5c5c5c;
       --line: #e2e2e2;
-      --paper: #fcfcfa;
-      --desk: #efe5de;
-      --desk-accent: #f6ede6;
-      --soft: #f5f4f0;
+      --paper: #f9f7f1;
+      --desk: #e9dfd6;
+      --desk-accent: #f3eae2;
+      --soft: #f1eee7;
       --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -35,7 +36,7 @@
       padding: 40px 24px 72px;
       background:
         radial-gradient(circle at 18% 0%, var(--desk-accent) 0%, transparent 55%),
-        radial-gradient(circle at 85% 100%, #e7dcd3 0%, transparent 50%),
+        radial-gradient(circle at 85% 100%, #e1d4c9 0%, transparent 50%),
         var(--desk);
       color: var(--ink);
       font-family: var(--font);
@@ -43,34 +44,40 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 8x11 White Bond Paper Sheet */
+    /* 8x11 Off-White Bond Paper Sheet with Stacked Depth & Grain */
     .bill-sheet {
       position: relative;
+      isolation: isolate;
       max-width: 1280px;
       margin: 0 auto;
       background-color: var(--paper);
       background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(242, 240, 236, 0.25) 100%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='bond'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.08' intercept='0.92'/%3E%3CfeFuncG type='linear' slope='0.08' intercept='0.92'/%3E%3CfeFuncB type='linear' slope='0.08' intercept='0.91'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23bond)'/%3E%3C/svg%3E");
-      background-size: 100% 100%, 240px 240px;
+        radial-gradient(rgba(90, 72, 50, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(90, 72, 50, 0.025) 1px, transparent 0);
+      background-size: 28px 28px, 19px 19px;
+      background-position: 0 0, 11px 13px;
       border-top: 10px solid var(--orange);
-      border-radius: 4px;
+      border-radius: 3px;
       box-shadow:
-        inset 0 0 0 1px rgba(0, 0, 0, 0.04),
-        0 14px 40px rgba(45, 25, 10, 0.11),
-        0 2px 6px rgba(0, 0, 0, 0.05);
+        inset 0 0 0 1px rgba(60, 45, 30, 0.06),
+        0 1px 1px rgba(0, 0, 0, 0.08),
+        0 8px 0 -4px #f5f2eb,
+        0 9px 0 -4px rgba(60, 45, 30, 0.14),
+        0 16px 0 -8px #efeae0,
+        0 17px 0 -8px rgba(60, 45, 30, 0.12),
+        0 24px 48px rgba(45, 25, 10, 0.16);
       overflow: hidden;
     }
 
-    .bill-sheet::before {
+    .bill-sheet::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 10;
+      z-index: 999;
       opacity: 0.14;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-      background-size: 260px 260px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      background-size: 200px 200px;
       mix-blend-mode: multiply;
     }
 
@@ -118,6 +125,42 @@
       color: var(--black);
       letter-spacing: -0.025em;
       line-height: 1.2;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border: 1.5px solid var(--black);
+      border-radius: 999px;
+      background: var(--paper);
+      color: var(--black);
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .social-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #ffffff;
     }
 
     .header-meta {
@@ -208,7 +251,7 @@
 
     .region-btn {
       appearance: none;
-      border: 1.5px solid #cccccc;
+      border: 1.5px solid var(--black);
       border-radius: 999px;
       background: var(--paper);
       color: var(--black);
@@ -236,7 +279,7 @@
       font-weight: 600;
       color: var(--muted);
       background: var(--soft);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--black);
       border-radius: 999px;
       padding: 8px 18px;
     }
@@ -252,7 +295,7 @@
 
     .bill-info-card {
       padding: 28px 32px;
-      border: 1.5px solid var(--line);
+      border: 1.5px solid var(--black);
       border-radius: 12px;
       background: var(--paper);
       display: flex;
@@ -422,7 +465,7 @@
 
     .health-card {
       padding: 20px 22px;
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--black);
       border-radius: 10px;
       background: var(--soft);
     }
@@ -456,7 +499,7 @@
 
     /* Emphasized Full-Width Chart Panels */
     .chart-panel {
-      border: 1.5px solid var(--line);
+      border: 1.5px solid var(--black);
       border-radius: 14px;
       padding: 32px 36px;
       background: var(--paper);
@@ -506,7 +549,7 @@
       padding: 24px 26px;
       border-radius: 10px;
       background: var(--soft);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--black);
       border-top: 4px solid var(--black);
     }
 
@@ -560,7 +603,7 @@
 
     /* Itemized Bill Table */
     .table-card {
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--black);
       border-radius: 12px;
       overflow: hidden;
       background: var(--paper);
@@ -630,7 +673,7 @@
 
     .subtab-btn {
       appearance: none;
-      border: 1.5px solid #cccccc;
+      border: 1.5px solid var(--black);
       border-radius: 999px;
       background: var(--paper);
       color: var(--black);
@@ -660,42 +703,38 @@
 
     .subtab-panel.active { display: block; }
 
-    /* How It Works: Pipeline Flow Blocks */
-    .flow-scroll {
-      overflow-x: auto;
-      padding: 12px 4px 20px;
-    }
-
+    /* How It Works: Compact Full-Width Pipeline Flow (No Horizontal Scroll) */
     .flow-grid {
       display: grid;
       grid-template-columns:
-        minmax(118px, 1fr) 28px
-        minmax(130px, 1fr) 28px
-        minmax(118px, 1fr) 28px
-        minmax(130px, 1fr) 28px
-        minmax(118px, 1fr) 28px
-        minmax(118px, 1fr) 28px
-        minmax(118px, 1fr);
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr) 22px
+        minmax(0, 1fr);
       align-items: stretch;
-      min-width: 1020px;
+      width: 100%;
       row-gap: 0;
+      margin-bottom: 12px;
     }
 
     .flow-block {
       border: 1.5px solid var(--black);
       border-radius: 10px;
       background: var(--paper);
-      padding: 18px 14px;
+      padding: 16px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       text-align: center;
       min-height: 112px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
 
     .flow-block.quarantine {
-      border-color: #9e9e9e;
+      border-color: #8a8a8a;
       background: #f0f0f0;
     }
 
@@ -712,7 +751,7 @@
 
     .flow-block-step {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -725,7 +764,7 @@
     .flow-block.dashboard .flow-block-step { color: #ffb391; }
 
     .flow-block-title {
-      font-size: 0.92rem;
+      font-size: 1rem;
       font-weight: 800;
       line-height: 1.25;
       color: var(--black);
@@ -737,10 +776,10 @@
     .flow-block.dashboard .flow-block-title { color: #ffffff; }
 
     .flow-block-body {
-      margin-top: 10px;
-      font-size: 0.74rem;
+      margin-top: 12px;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.48;
       min-height: 24px;
       text-align: left;
     }
@@ -765,23 +804,11 @@
 
     .flow-block-body ul {
       margin: 0;
-      padding-left: 15px;
+      padding-left: 18px;
     }
 
     .flow-block-body li + li {
-      margin-top: 5px;
-    }
-
-    .quarantine-iceberg .flow-block-body {
-      text-align: center;
-    }
-
-    .quarantine-iceberg .flow-block-body ul {
-      display: inline-block;
-      text-align: left;
-      margin: 2px auto 0;
-      padding-left: 18px;
-      font-size: 0.8rem;
+      margin-top: 6px;
     }
 
     .flow-block.dashboard .flow-block-body { color: #d4d4d4; }
@@ -791,7 +818,7 @@
       align-items: center;
       justify-content: center;
       color: var(--black);
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       font-weight: 800;
     }
 
@@ -801,7 +828,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 52px;
+      height: 54px;
     }
 
     .flow-drop-line {
@@ -823,9 +850,9 @@
       border: 2px dashed #8a8a8a;
       border-radius: 12px;
       background: linear-gradient(180deg, #f0f0f0 0%, #f9f9f9 100%);
-      padding: 20px 26px;
+      padding: 22px 28px;
       text-align: center;
-      min-height: 100px;
+      min-height: 110px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     }
 
@@ -834,7 +861,148 @@
     }
 
     .quarantine-iceberg .flow-block-title {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
+    }
+
+    .quarantine-iceberg .flow-block-body {
+      text-align: center;
+    }
+
+    .quarantine-iceberg .flow-block-body ul {
+      display: inline-block;
+      text-align: left;
+      margin: 4px auto 0;
+      padding-left: 20px;
+      font-size: 0.86rem;
+    }
+
+    .flow-block-short {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .flow-block.dashboard .flow-block-short {
+      color: #d4d4d4;
+    }
+
+    /* Detailed bullet cards below diagram */
+    .stage-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .detail-card {
+      border: 1.5px solid var(--black);
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 20px 24px;
+      scroll-margin-top: 24px;
+      transition: border-width 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .flow-block,
+    .quarantine-iceberg {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .flow-block:hover,
+    .quarantine-iceberg:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
+    }
+
+    .detail-card.is-highlighted,
+    .flow-block.is-highlighted,
+    .quarantine-iceberg.is-highlighted {
+      border-width: 4px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .detail-card.dashboard.is-highlighted,
+    .flow-block.dashboard.is-highlighted {
+      box-shadow: 0 0 0 3px var(--orange), 0 6px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .detail-card.quarantine {
+      border-color: #8a8a8a;
+      background: #f0f0f0;
+    }
+
+    .detail-card.layer {
+      border-color: var(--orange);
+      background: var(--orange-soft);
+    }
+
+    .detail-card.dashboard {
+      border-color: var(--black);
+      background: var(--black);
+      color: #ffffff;
+    }
+
+    .detail-card.full {
+      grid-column: 1 / -1;
+      border-style: dashed;
+    }
+
+    .detail-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .detail-card.dashboard .detail-card-head {
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .detail-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    .detail-card.quarantine .detail-card-title { color: #333333; }
+    .detail-card.layer .detail-card-title { color: var(--orange-dark); }
+    .detail-card.dashboard .detail-card-title { color: #ffffff; }
+
+    .detail-card-step {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .detail-card.layer .detail-card-step { color: var(--orange-dark); }
+    .detail-card.dashboard .detail-card-step { color: #ffb391; }
+
+    .detail-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .detail-card li + li { margin-top: 4px; }
+    .detail-card strong { font-weight: 800; color: var(--black); }
+    .detail-card.quarantine strong { color: #333333; }
+    .detail-card.layer strong { color: var(--orange-dark); }
+    .detail-card.dashboard ul { color: #d4d4d4; }
+    .detail-card.dashboard strong { color: #ffffff; }
+
+    @media (max-width: 900px) {
+      .stage-details-grid { grid-template-columns: 1fr; }
+      .flow-grid { overflow-x: auto; min-width: 780px; }
     }
 
     /* Dev Log: Lined Paper Sheet */
@@ -902,6 +1070,70 @@
       color: var(--muted);
     }
 
+    .devlog-section-title {
+      margin: 24px 0 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--orange-dark);
+      line-height: 32px;
+      border-bottom: 1.5px solid rgba(253, 88, 22, 0.35);
+    }
+
+    .devlog-section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .devlog-list {
+      margin: 0 0 16px;
+      padding-left: 22px;
+    }
+
+    .devlog-list li {
+      line-height: 32px;
+    }
+
+    .devlog-sublist {
+      margin: 0;
+      padding-left: 20px;
+      list-style-type: disc;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .devlog-sublist li {
+      line-height: 32px;
+    }
+
+    .devlog-subhead {
+      margin: 16px 0 0;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--black);
+      line-height: 32px;
+    }
+
+    .devlog-paper code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: rgba(253, 88, 22, 0.08);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--black);
+    }
+
+    .devlog-img {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      max-height: 360px;
+      margin: 10px 0 18px;
+      border: 1.5px solid var(--black);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+
     /* Perforated Bill Stub Footer */
     .bill-footer {
       border-top: 2px dashed #c8c8c8;
@@ -945,13 +1177,29 @@
         </div>
         <div>
           <div class="brand-kicker">WESM Wholesale Electricity Statement</div>
-          <h1>Luzon WESM Price Pipeline</h1>
+          <h1>BrianJardiel.com</h1>
         </div>
       </div>
 
-      <div class="header-meta">
-        <div><strong>Source:</strong> IEMOP Final LWAP &amp; STLP</div>
-        <div><strong>Pipeline:</strong> PySpark 3.5.3 · Apache Iceberg 1.8.1 · Docker</div>
+      <div class="header-right">
+        <div class="header-links">
+          <a class="social-btn" href="https://github.com/inert-brain" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0.5C5.65 0.5 0.5 5.65 0.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-1.97c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35 0.5 12 0.5Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a class="social-btn" href="https://www.linkedin.com/in/brian-jardiel/" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+            </svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="header-meta">
+          <div><strong>Source:</strong> IEMOP Final LWAP &amp; STLP</div>
+          <div><strong>Pipeline:</strong> PySpark 3.5.3 · Apache Iceberg 1.8.1 · Docker</div>
+        </div>
       </div>
     </header>
 
@@ -1101,130 +1349,184 @@
           <span class="section-note">End-to-end flow from raw IEMOP CSVs to static dashboard</span>
         </div>
 
-        <div class="flow-scroll">
-          <div class="flow-grid">
-            <!-- Row 1: Main Pipeline Blocks -->
-            <div class="flow-block" style="grid-column: 1; grid-row: 1;">
-              <div class="flow-block-step">Source</div>
-              <div class="flow-block-title">Raw CSV</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li><strong>STLP</strong> — settlement prices, Nov 25, 2026 (9:05–10 PM)</li>
-                  <li><strong>LWAP</strong> — load weighted average prices, Nov 25, 2026</li>
-                </ul>
-              </div>
+        <div class="flow-grid">
+          <!-- Row 1: Compact Main Pipeline Blocks -->
+          <div class="flow-block" data-detail="detail-raw-csv" role="button" tabindex="0" style="grid-column: 1; grid-row: 1;">
+            <div class="flow-block-step">Source</div>
+            <div class="flow-block-title">Raw CSV</div>
+            <div class="flow-block-short">STLP &amp; LWAP files</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 2; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block quarantine" data-detail="detail-bronze-quarantine" role="button" tabindex="0" style="grid-column: 3; grid-row: 1;">
+            <div class="flow-block-step">Stage 1</div>
+            <div class="flow-block-title">Bronze Quarantine</div>
+            <div class="flow-block-short">Schema &amp; corrupt check</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 4; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block layer" data-detail="detail-bronze" role="button" tabindex="0" style="grid-column: 5; grid-row: 1;">
+            <div class="flow-block-step">Layer 1</div>
+            <div class="flow-block-title">Bronze</div>
+            <div class="flow-block-short">Raw receiving area</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 6; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block quarantine" data-detail="detail-silver-quarantine" role="button" tabindex="0" style="grid-column: 7; grid-row: 1;">
+            <div class="flow-block-step">Stage 2</div>
+            <div class="flow-block-title">Silver Quarantine</div>
+            <div class="flow-block-short">Rules and cleaning transformation</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 8; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block layer" data-detail="detail-silver" role="button" tabindex="0" style="grid-column: 9; grid-row: 1;">
+            <div class="flow-block-step">Layer 2</div>
+            <div class="flow-block-title">Silver</div>
+            <div class="flow-block-short">Trusted Iceberg tables</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 10; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block layer" data-detail="detail-gold" role="button" tabindex="0" style="grid-column: 11; grid-row: 1;">
+            <div class="flow-block-step">Layer 3</div>
+            <div class="flow-block-title">Gold</div>
+            <div class="flow-block-short">Grouped &amp; joined</div>
+          </div>
+
+          <div class="flow-arrow" style="grid-column: 12; grid-row: 1;" aria-hidden="true">→</div>
+
+          <div class="flow-block dashboard" data-detail="detail-dashboard" role="button" tabindex="0" style="grid-column: 13; grid-row: 1;">
+            <div class="flow-block-step">Output</div>
+            <div class="flow-block-title">Dashboard</div>
+            <div class="flow-block-short">Static JSON &amp; charts</div>
+          </div>
+
+          <!-- Row 2: Downward arrows from every Quarantine block -->
+          <div class="flow-drop" style="grid-column: 3; grid-row: 2;" aria-hidden="true">
+            <div class="flow-drop-line"></div>
+            <div class="flow-drop-head"></div>
+          </div>
+
+          <div class="flow-drop" style="grid-column: 7; grid-row: 2;" aria-hidden="true">
+            <div class="flow-drop-line"></div>
+            <div class="flow-drop-head"></div>
+          </div>
+
+          <!-- Row 3: Shared bottom Quarantine Iceberg -->
+          <div class="quarantine-iceberg" data-detail="detail-quarantine-iceberg" role="button" tabindex="0" style="grid-row: 3;">
+            <div class="flow-block-step">Apache Iceberg</div>
+            <div class="flow-block-title">Quarantine Iceberg</div>
+            <div class="flow-block-short">Missing values · Inaccurate LMP math · Erroneous values (EOF / bad region)</div>
+          </div>
+        </div>
+
+        <!-- Detailed Bullet Points Below -->
+        <div class="section-head" style="margin-top: 40px;">
+          <h2>Stage-by-Stage Details</h2>
+          <span class="section-note">What happens inside each block above</span>
+        </div>
+
+        <div class="stage-details-grid">
+          <div id="detail-raw-csv" class="detail-card">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Raw CSV</span>
+              <span class="detail-card-step">Source</span>
             </div>
+            <ul>
+              <li><strong>STLP</strong> — settlement prices for Nov 25, 2026 (9:05–10 PM)</li>
+              <li><strong>LWAP</strong> — load weighted average prices for Nov 25, 2026</li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 2; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block quarantine" style="grid-column: 3; grid-row: 1;">
-              <div class="flow-block-step">Stage 1</div>
-              <div class="flow-block-title">Bronze Quarantine</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>CSV to dataframe conversion</li>
-                  <li><strong>Schema</strong> data type enforcement</li>
-                  <li>Drop <strong>_trailing</strong> comma column</li>
-                  <li>Quarantine corrupt or <strong>EOF</strong> rows</li>
-                  <li>Log <strong>ingested_at</strong> time</li>
-                </ul>
-              </div>
+          <div id="detail-bronze-quarantine" class="detail-card quarantine">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Bronze Quarantine</span>
+              <span class="detail-card-step">Stage 1</span>
             </div>
+            <ul>
+              <li>CSV to dataframe conversion</li>
+              <li><strong>Schema</strong> data type enforcement</li>
+              <li>Drop <strong>_trailing</strong> comma column</li>
+              <li>Quarantine corrupt or <strong>EOF</strong> rows</li>
+              <li>Log <strong>ingested_at</strong> time</li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 4; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block layer" style="grid-column: 5; grid-row: 1;">
-              <div class="flow-block-step">Layer 1</div>
-              <div class="flow-block-title">Bronze</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>"Receiving area" (<strong>Iceberg</strong>)</li>
-                  <li>Business logic not verified</li>
-                  <li>Timestamps kept as <strong>StringType</strong></li>
-                </ul>
-              </div>
+          <div id="detail-bronze" class="detail-card layer">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Bronze</span>
+              <span class="detail-card-step">Layer 1</span>
             </div>
+            <ul>
+              <li>&ldquo;Receiving area&rdquo; (<strong>Iceberg</strong>)</li>
+              <li>Business logic not verified</li>
+              <li>Timestamps kept as <strong>StringType</strong></li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 6; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block quarantine" style="grid-column: 7; grid-row: 1;">
-              <div class="flow-block-step">Stage 2</div>
-              <div class="flow-block-title">Silver Quarantine</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>Parse mixed timestamps (midnight fix)</li>
-                  <li>Value uniformity (<strong>"CLUZ"</strong> → <strong>"LUZON"</strong>)</li>
-                  <li>Add columns (<strong>resource_type</strong>)</li>
-                  <li>Reject empty/null fields</li>
-                  <li>Verify <strong>LMP = SMP + Loss + Congestion</strong></li>
-                </ul>
-              </div>
+          <div id="detail-silver-quarantine" class="detail-card quarantine">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Silver Quarantine</span>
+              <span class="detail-card-step">Stage 2</span>
             </div>
+            <ul>
+              <li>Parse mixed timestamps (midnight fix)</li>
+              <li>Value uniformity (<strong>&ldquo;CLUZ&rdquo;</strong> &rarr; <strong>&ldquo;LUZON&rdquo;</strong>)</li>
+              <li>Add columns (<strong>resource_type</strong>)</li>
+              <li>Reject empty/null fields</li>
+              <li>Verify <strong>LMP = SMP + Loss + Congestion</strong></li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 8; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block layer" style="grid-column: 9; grid-row: 1;">
-              <div class="flow-block-step">Layer 2</div>
-              <div class="flow-block-title">Silver</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>Verified data usability</li>
-                  <li>Business logic, accuracy, and table compatibility</li>
-                  <li>Deduplicated <strong>Iceberg MERGE INTO</strong></li>
-                </ul>
-              </div>
+          <div id="detail-silver" class="detail-card layer">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Silver</span>
+              <span class="detail-card-step">Layer 2</span>
             </div>
+            <ul>
+              <li>Verified data usability</li>
+              <li>Business logic, accuracy, and compatibility between the two tables</li>
+              <li>Deduplicated <strong>Iceberg MERGE INTO</strong></li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 10; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block layer" style="grid-column: 11; grid-row: 1;">
-              <div class="flow-block-step">Layer 3</div>
-              <div class="flow-block-title">Gold</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>Filter <strong>STLP</strong> to <strong>LOAD</strong> nodes and group by region + interval</li>
-                  <li>Join matching <strong>time_interval</strong> and <strong>region_name</strong></li>
-                  <li>Compare <strong>calc_lwap</strong> vs. official <strong>LWAP</strong></li>
-                </ul>
-              </div>
+          <div id="detail-gold" class="detail-card layer">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Gold</span>
+              <span class="detail-card-step">Layer 3</span>
             </div>
+            <ul>
+              <li>Filter <strong>STLP</strong> to <strong>LOAD</strong> nodes and group by region + interval</li>
+              <li>Join matching <strong>time_interval</strong> and <strong>region_name</strong></li>
+              <li>Compare <strong>calc_lwap</strong> vs. official <strong>LWAP</strong></li>
+            </ul>
+          </div>
 
-            <div class="flow-arrow" style="grid-column: 12; grid-row: 1;" aria-hidden="true">→</div>
-
-            <div class="flow-block dashboard" style="grid-column: 13; grid-row: 1;">
-              <div class="flow-block-step">Output</div>
-              <div class="flow-block-title">Dashboard</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li>Static <strong>JSON</strong> from <strong>Gold Iceberg</strong></li>
-                  <li>Charts and table on <strong>GitHub Pages</strong></li>
-                </ul>
-              </div>
+          <div id="detail-dashboard" class="detail-card dashboard">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Dashboard</span>
+              <span class="detail-card-step">Output</span>
             </div>
+            <ul>
+              <li>Static <strong>JSON</strong> exported from <strong>Gold Iceberg</strong></li>
+              <li>Charts and table served on <strong>GitHub Pages</strong></li>
+            </ul>
+          </div>
 
-            <!-- Row 2: Downward arrows from every Quarantine block -->
-            <div class="flow-drop" style="grid-column: 3; grid-row: 2;" aria-hidden="true">
-              <div class="flow-drop-line"></div>
-              <div class="flow-drop-head"></div>
+          <div id="detail-quarantine-iceberg" class="detail-card quarantine full">
+            <div class="detail-card-head">
+              <span class="detail-card-title">Quarantine Iceberg</span>
+              <span class="detail-card-step">Apache Iceberg</span>
             </div>
-
-            <div class="flow-drop" style="grid-column: 7; grid-row: 2;" aria-hidden="true">
-              <div class="flow-drop-line"></div>
-              <div class="flow-drop-head"></div>
-            </div>
-
-            <!-- Row 3: Shared bottom Quarantine Iceberg -->
-            <div class="quarantine-iceberg" style="grid-row: 3;">
-              <div class="flow-block-step">Apache Iceberg</div>
-              <div class="flow-block-title">Quarantine Iceberg</div>
-              <div class="flow-block-body">
-                <ul>
-                  <li><strong>Missing values</strong></li>
-                  <li><strong>Inaccurate LMP math</strong> (SMP + Loss + Congestion)</li>
-                  <li><strong>Erroneous values</strong> (EOF or unexpected region name)</li>
-                </ul>
-              </div>
-            </div>
+            <ul>
+              <li><strong>Missing values</strong></li>
+              <li><strong>Inaccurate LMP math</strong> (SMP + Loss + Congestion)</li>
+              <li><strong>Erroneous values</strong> (EOF or unexpected region name)</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1235,7 +1537,78 @@
             <h3>Dev Log</h3>
             <span>wesm-etl · personal notes</span>
           </div>
-          <!-- Write your Dev Log entries here -->
+
+          <h4 class="devlog-section-title">Data Quirks Found</h4>
+          <ol class="devlog-list">
+            <li>Both datasets have &ldquo;EOF&rdquo; as their last rows, whose columns have null values.</li>
+            <li>The LWAP dataset contains <code>RUN_TIME</code>s without clock times (midnight rows drop <code>12:00:00 AM</code>).</li>
+            <li><code>TIME_INTERVAL</code> (settlement price) is not the same as <code>RUN_TIME</code> (LWAP). The former is the end of a 5-minute interval (range).</li>
+            <li>
+              Both have unnamed trailing columns.
+              <img class="devlog-img" src="./assets/lwap.png" alt="LWAP column names, data types, Unnamed: 5, and dataset shape (1153, 6)" />
+            </li>
+          </ol>
+
+          <h4 class="devlog-section-title">Process, Decisions &amp; Takeaways</h4>
+          <ol class="devlog-list" start="5">
+            <li>Switched from Jupyter notebook to Google Colab because of familiarity.</li>
+            <li>The autofill feature doesn&rsquo;t understand the nuances of data (e.g., it suggested time interval = time point).</li>
+            <li>Environment setup before transformation.</li>
+            <li>
+              Correctness vs. simplicity tradeoffs (when to use classes or transform data).
+              <img class="devlog-img" src="./assets/architecture.png" alt="Early architecture sketch showing Bronze/Silver quarantine and single vs multi-container setup" />
+            </li>
+            <li>It is normal to not memorize syntax (for now) — focus on understanding concepts first.</li>
+            <li>Subtle quirks (e.g., <code>CMD [&quot;/opt/spark/bin/spark-submit&quot;, &quot;main.py&quot;]</code>).</li>
+            <li>Control either time or scope.</li>
+            <li>
+              For me, the first schema after ingestion is the trickiest to create.
+              <ul class="devlog-sublist">
+                <li>AI recommendation: make choices explicit, including default behavior (e.g., <code>nullable</code>).</li>
+              </ul>
+              <img class="devlog-img" src="./assets/schema.png" alt="src folder layout and Bronze quarantine schema notes" />
+            </li>
+            <li>Simplicity by minimizing transitions between data type and format (learned while making the gold layer).</li>
+          </ol>
+
+          <h4 class="devlog-section-title">Observations according to my coding agent (Neon)</h4>
+
+          <p class="devlog-subhead">1. Treating PySpark like regular Python / Pandas</p>
+          <ul class="devlog-sublist">
+            <li>Using <code>+</code> to concatenate a Spark column with a string instead of <code>F.concat(...)</code>.</li>
+            <li>Mixing <code>F.when(..., &quot;error msg&quot;)</code> (string result) with boolean operators <code>|</code> and <code>~</code>.</li>
+            <li>Calling <code>spark.read(&quot;table&quot;)</code> instead of <code>spark.table(&quot;table&quot;)</code>.</li>
+            <li>Calling <code>.join()</code> directly on <code>.groupBy()</code> (<code>GroupedData</code> instead of a <code>DataFrame</code>).</li>
+            <li>Expecting <code>df.shape</code> or using Python 3.9+ type hints inside a Python 3.8 container.</li>
+          </ul>
+
+          <p class="devlog-subhead">2. Schema &amp; DDL drift (columns out of sync)</p>
+          <ul class="devlog-sublist">
+            <li>Missing columns in a <code>SELECT</code> that Iceberg <code>CREATE TABLE</code> expected (<code>pricing_flag</code> in Silver, <code>official_lwap</code> in Gold).</li>
+            <li>Name/type mismatches between query and table (<code>timestamp</code> vs. <code>time_interval</code>, <code>s.total_load</code> vs. <code>s.total_load_mw</code>, <code>INT</code> vs. <code>BIGINT</code>).</li>
+            <li>Leaving numeric columns as <code>StringType</code> in Bronze, or forgetting <code>USING iceberg</code> on <code>CREATE TABLE</code>.</li>
+          </ul>
+
+          <p class="devlog-subhead">3. Single-shot scripts vs. repeatable (idempotent) runs</p>
+          <ul class="devlog-sublist">
+            <li>Reaching for <code>INSERT INTO</code> (appends duplicates) instead of <code>MERGE INTO</code>.</li>
+            <li>Using <code>os.makedirs(out_dir)</code> without <code>exist_ok=True</code> (passes Run 1, crashes Run 2).</li>
+            <li>Trying <code>UPSERT INTO</code> (not a Spark SQL keyword).</li>
+          </ul>
+
+          <p class="devlog-subhead">4. Host vs. container environment mix-ups</p>
+          <ul class="devlog-sublist">
+            <li>Running <code>pip freeze</code> from Fedora (Python 3.13+) for a Python 3.8 Spark container.</li>
+            <li>Forgetting <code>COPY src/ .</code> copies contents, not the folder (<code>CMD</code> path mismatch).</li>
+            <li>Using <code>-v data /app</code> (space instead of <code>:</code>) and forgetting SELinux <code>:Z</code>.</li>
+            <li>Putting <code>data/</code> inside <code>src/</code> initially (bakes CSVs and warehouse into the image).</li>
+          </ul>
+
+          <p class="devlog-subhead">5. Domain &amp; join grain slip-ups</p>
+          <ul class="devlog-sublist">
+            <li>Briefly mixing up <code>LOAD</code> (<code>SCHED_MW &lt; 0</code>) vs. <code>GENERATOR</code> (<code>SCHED_MW &gt; 0</code>) and <code>resource_name</code> vs. <code>resource_type</code>.</li>
+            <li>Considering a <code>BETWEEN</code> range join (causes boundary double-matching) or joining before aggregating <code>STLP</code>.</li>
+          </ul>
         </article>
       </div>
     </section>
@@ -1693,8 +2066,34 @@
       });
     }
 
+    function setupFlowLinks() {
+      const flowCards = document.querySelectorAll("[data-detail]");
+      const detailCards = document.querySelectorAll(".detail-card");
+
+      function activateCard(card) {
+        const targetId = card.dataset.detail;
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        flowCards.forEach((c) => c.classList.toggle("is-highlighted", c === card));
+        detailCards.forEach((d) => d.classList.toggle("is-highlighted", d === targetEl));
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      flowCards.forEach((card) => {
+        card.addEventListener("click", () => activateCard(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activateCard(card);
+          }
+        });
+      });
+    }
+
     async function init() {
       setupTabs();
+      setupFlowLinks();
 
       try {
         const [pricesRes, healthRes] = await Promise.all([
